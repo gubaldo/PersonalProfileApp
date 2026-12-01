@@ -1,0 +1,19 @@
+{
+  "build": {
+    "development": {
+      "env": { "APP_VARIANT": "development" },
+      "developmentClient": true,
+      "distribution": "internal",
+      "android": { "buildType": "apk" }
+    },
+    "preview": {
+      "env": { "APP_VARIANT": "preview" },
+      "distribution": "internal",
+      "android": { "buildType": "apk" }
+    },
+    "production": {
+      "env": { "APP_VARIANT": "production" },
+      "android": { "buildType": "apk" }
+    }
+  }
+}
