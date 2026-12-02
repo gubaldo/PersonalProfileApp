@@ -1,4 +1,4 @@
-package org.name.PersonalProfileApp
+package org.name.PersonalProfileApp.dev
 
 import android.app.Application
 import android.content.res.Configuration

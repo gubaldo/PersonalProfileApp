@@ -87,9 +87,9 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace 'org.name.PersonalProfileApp'
+    namespace 'org.name.PersonalProfileApp.dev'
     defaultConfig {
-        applicationId 'org.name.PersonalProfileApp'
+        applicationId 'org.name.PersonalProfileApp.dev'
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

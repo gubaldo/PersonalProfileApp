@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>PersonalProfileApp</string>
+	<string>PersonalProfileApp (Dev)</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -27,8 +27,8 @@
 		<dict>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>PersonalProfileApp</string>
-				<string>org.name.PersonalProfileApp</string>
+				<string>PersonalProfileApp-dev</string>
+				<string>org.name.PersonalProfileApp.dev</string>
 			</array>
 		</dict>
 		<dict>
