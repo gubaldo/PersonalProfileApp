@@ -2,6 +2,11 @@
   "expo": {
     "name": "PersonalProfileApp",
     "slug": "PersonalProfileApp",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "extra": {
+      "eas": {
+        "projectId": "abd55bc3-7fe8-4d7d-bcdb-1530250deb6c"
+      }
+    }
   }
 }
