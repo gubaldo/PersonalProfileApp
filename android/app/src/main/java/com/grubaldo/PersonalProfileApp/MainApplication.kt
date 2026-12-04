@@ -1,4 +1,4 @@
-package com.personalprofileapp
+package com.grubaldo.PersonalProfileApp
 
 import android.app.Application
 import android.content.res.Configuration
