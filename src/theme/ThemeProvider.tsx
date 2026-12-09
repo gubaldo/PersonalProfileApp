@@ -1,15 +1,31 @@
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { createContext, useContext, useEffect, useState } from "react";
-import { useColorScheme } from "react-native";
-import { darkColors, lightColors } from "./tokens";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from 'react';
+import { useColorScheme } from 'react-native';
+import { storage } from '../services/storage';
+import { THEME_KEY } from '../services/profileStorage';
+import type { ThemeMode } from '../types';
+import { darkColors, lightColors, type ThemeColors } from './tokens';
 
-const THEME_KEY = "m04:theme";
-const ThemeContext = createContext(null);
+type ThemeContextValue = {
+  mode: ThemeMode;
+  ready: boolean;
+  colors: ThemeColors;
+  toggleTheme: () => void;
+  setTheme: (next: ThemeMode) => Promise<void>;
+  resetTheme: () => void;
+};
 
-export function ThemeProvider({ children }) {
+const ThemeContext = createContext<ThemeContextValue | null>(null);
+
+export function ThemeProvider({ children }: { children: ReactNode }) {
   const systemScheme = useColorScheme();
-  const systemMode = systemScheme === "dark" ? "dark" : "light";
-  const [mode, setMode] = useState(systemMode);
+  const systemMode: ThemeMode = systemScheme === 'dark' ? 'dark' : 'light';
+  const [mode, setMode] = useState<ThemeMode>(systemMode);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -17,12 +33,12 @@ export function ThemeProvider({ children }) {
 
     (async () => {
       try {
-        const stored = await AsyncStorage.getItem(THEME_KEY);
-        if (!cancelled && (stored === "light" || stored === "dark")) {
+        const stored = await storage.getString(THEME_KEY);
+        if (!cancelled && (stored === 'light' || stored === 'dark')) {
           setMode(stored);
         }
       } catch (error) {
-        console.warn("Could not read the saved theme", error);
+        console.warn('Could not read the saved theme', error);
       } finally {
         if (!cancelled) {
           setReady(true);
@@ -35,12 +51,12 @@ export function ThemeProvider({ children }) {
     };
   }, []);
 
-  async function setTheme(next) {
+  async function setTheme(next: ThemeMode) {
     setMode(next);
     try {
-      await AsyncStorage.setItem(THEME_KEY, next);
+      await storage.setString(THEME_KEY, next);
     } catch (error) {
-      console.warn("Could not save the theme", error);
+      console.warn('Could not save the theme', error);
     }
   }
 
@@ -48,11 +64,13 @@ export function ThemeProvider({ children }) {
     setMode(systemMode);
   }
 
-  const value = {
+  const value: ThemeContextValue = {
     mode,
     ready,
-    colors: mode === "dark" ? darkColors : lightColors,
-    toggleTheme: () => setTheme(mode === "dark" ? "light" : "dark"),
+    colors: mode === 'dark' ? darkColors : lightColors,
+    toggleTheme: () => {
+      setTheme(mode === 'dark' ? 'light' : 'dark');
+    },
     setTheme,
     resetTheme,
   };
@@ -62,10 +80,10 @@ export function ThemeProvider({ children }) {
   );
 }
 
-export function useTheme() {
+export function useTheme(): ThemeContextValue {
   const value = useContext(ThemeContext);
   if (!value) {
-    throw new Error("useTheme must be used inside ThemeProvider");
+    throw new Error('useTheme must be used inside ThemeProvider');
   }
   return value;
 }

@@ -1,17 +1,24 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from 'react';
+import type { Profile, ProfileContextValue } from '../types';
 import {
   clearAll as clearStoredData,
   emptyProfile,
   loadProfile,
   saveProfile,
-} from "./profileStorage";
+} from './profileStorage';
 
-const ProfileContext = createContext(null);
+const ProfileContext = createContext<ProfileContextValue | null>(null);
 
-export function ProfileProvider({ children }) {
-  const [profile, setProfile] = useState(emptyProfile);
+export function ProfileProvider({ children }: { children: ReactNode }) {
+  const [profile, setProfile] = useState<Profile>(emptyProfile);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -24,8 +31,9 @@ export function ProfileProvider({ children }) {
         }
       } catch (loadError) {
         if (!cancelled) {
-          setError("Could not load your profile. Showing an empty profile.");
+          setError('Could not load your profile. Showing an empty profile.');
         }
+        console.warn('Could not load the profile', loadError);
       } finally {
         if (!cancelled) {
           setLoading(false);
@@ -38,13 +46,13 @@ export function ProfileProvider({ children }) {
     };
   }, []);
 
-  async function updateProfile(next) {
+  async function updateProfile(next: Profile) {
     try {
       await saveProfile(next);
       setProfile(next);
       setError(null);
     } catch (saveError) {
-      setError("Your changes could not be saved. Try again.");
+      setError('Your changes could not be saved. Try again.');
       throw saveError;
     }
   }
@@ -55,17 +63,23 @@ export function ProfileProvider({ children }) {
     setError(null);
   }
 
-  const value = { profile, loading, error, updateProfile, clearData };
+  const value: ProfileContextValue = {
+    profile,
+    loading,
+    error,
+    updateProfile,
+    clearData,
+  };
 
   return (
     <ProfileContext.Provider value={value}>{children}</ProfileContext.Provider>
   );
 }
 
-export function useProfile() {
+export function useProfile(): ProfileContextValue {
   const value = useContext(ProfileContext);
   if (!value) {
-    throw new Error("useProfile must be used inside ProfileProvider");
+    throw new Error('useProfile must be used inside ProfileProvider');
   }
   return value;
 }

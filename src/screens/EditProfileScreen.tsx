@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
@@ -8,15 +8,36 @@ import {
   Text,
   TextInput,
   View,
-} from "react-native";
-import { useHeaderHeight } from "@react-navigation/elements";
-import { useProfile } from "../services/ProfileProvider";
-import { useTheme } from "../theme/ThemeProvider";
-import { fontSizes, radii, spacing } from "../theme/tokens";
-import { isValid, validateProfile } from "../utils/validation";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+} from 'react-native';
+import { useHeaderHeight } from '@react-navigation/elements';
+import { useProfile } from '../services/ProfileProvider';
+import { useTheme } from '../theme/ThemeProvider';
+import { fontSizes, radii, spacing } from '../theme/tokens';
+import { isValid, validateProfile } from '../utils/validation';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import type { Profile, RootStackParamList } from '../types';
+import type { ProfileErrors } from '../utils/validation';
+import type { TextInputProps } from 'react-native';
+import type { ThemeColors } from '../theme/tokens';
 
-function Field({ label, value, onChangeText, error, colors, ...inputProps }) {
+type FieldProps = {
+  label: string;
+  value: string;
+  onChangeText: (text: string) => void;
+  error?: string;
+  colors: ThemeColors;
+} & Omit<TextInputProps, 'value' | 'onChangeText' | 'style'>;
+
+function Field({
+  label,
+  value,
+  onChangeText,
+  error,
+  colors,
+  ...inputProps
+}: FieldProps) {
   return (
     <View style={styles.field}>
       <Text style={[styles.label, { color: colors.text }]}>{label}</Text>
@@ -47,17 +68,19 @@ function Field({ label, value, onChangeText, error, colors, ...inputProps }) {
   );
 }
 
-export default function EditProfileScreen({ navigation }) {
+export default function EditProfileScreen() {
+  const navigation =
+    useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { colors } = useTheme();
   const { profile, updateProfile } = useProfile();
-  const [values, setValues] = useState(profile);
-  const [errors, setErrors] = useState({});
+  const [values, setValues] = useState<Profile>(profile);
+  const [errors, setErrors] = useState<ProfileErrors>({});
   const [saving, setSaving] = useState(false);
-  const [saveError, setSaveError] = useState(null);
+  const [saveError, setSaveError] = useState<string | null>(null);
   const insets = useSafeAreaInsets();
   const headerHeight = useHeaderHeight();
 
-  function change(field, value) {
+  function change(field: keyof Profile, value: string) {
     setValues((current) => ({ ...current, [field]: value }));
     setErrors((current) => ({ ...current, [field]: undefined }));
   }
@@ -76,8 +99,8 @@ export default function EditProfileScreen({ navigation }) {
         phone: values.phone.trim(),
       });
       navigation.goBack();
-    } catch (error) {
-      setSaveError("Your changes could not be saved. Try again.");
+    } catch {
+      setSaveError('Your changes could not be saved. Try again.');
     } finally {
       setSaving(false);
     }
@@ -86,7 +109,7 @@ export default function EditProfileScreen({ navigation }) {
   return (
     <KeyboardAvoidingView
       style={{ flex: 1, backgroundColor: colors.background }}
-      behavior={Platform.OS === "ios" ? "padding" : "height"}
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       keyboardVerticalOffset={headerHeight}
     >
       <ScrollView
@@ -100,7 +123,7 @@ export default function EditProfileScreen({ navigation }) {
         <Field
           label="Name"
           value={values.name}
-          onChangeText={(text) => change("name", text)}
+          onChangeText={(text) => change('name', text)}
           error={errors.name}
           colors={colors}
           autoCapitalize="words"
@@ -109,7 +132,7 @@ export default function EditProfileScreen({ navigation }) {
         <Field
           label="Email"
           value={values.email}
-          onChangeText={(text) => change("email", text)}
+          onChangeText={(text) => change('email', text)}
           error={errors.email}
           colors={colors}
           autoCapitalize="none"
@@ -119,7 +142,7 @@ export default function EditProfileScreen({ navigation }) {
         <Field
           label="Phone"
           value={values.phone}
-          onChangeText={(text) => change("phone", text)}
+          onChangeText={(text) => change('phone', text)}
           error={errors.phone}
           colors={colors}
           keyboardType="phone-pad"
@@ -152,7 +175,7 @@ export default function EditProfileScreen({ navigation }) {
           <Text
             style={[styles.primaryButtonText, { color: colors.primaryText }]}
           >
-            {saving ? "Saving…" : "Save"}
+            {saving ? 'Saving…' : 'Save'}
           </Text>
         </Pressable>
 
@@ -172,7 +195,7 @@ export default function EditProfileScreen({ navigation }) {
 const styles = StyleSheet.create({
   content: { padding: spacing.md, gap: spacing.md },
   field: { gap: spacing.xs },
-  label: { fontSize: fontSizes.caption, fontWeight: "600" },
+  label: { fontSize: fontSizes.caption, fontWeight: '600' },
   input: {
     borderWidth: 1,
     borderRadius: radii.md,
@@ -184,16 +207,16 @@ const styles = StyleSheet.create({
   primaryButton: {
     borderRadius: radii.md,
     minHeight: 48,
-    justifyContent: "center",
+    justifyContent: 'center',
     paddingVertical: spacing.sm,
-    alignItems: "center",
+    alignItems: 'center',
   },
-  primaryButtonText: { fontSize: fontSizes.body, fontWeight: "700" },
+  primaryButtonText: { fontSize: fontSizes.body, fontWeight: '700' },
   secondaryButton: {
     minHeight: 48,
-    justifyContent: "center",
+    justifyContent: 'center',
     paddingVertical: spacing.sm,
-    alignItems: "center",
+    alignItems: 'center',
   },
   error: { fontSize: fontSizes.caption },
 });

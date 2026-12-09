@@ -57,4 +57,3 @@ npx expo-doctor
 - Android build cannot find the SDK → check `ANDROID_HOME`.
 - iOS build cannot find Pods → `cd ios && pod install`.
 - Unsupported Node version → `nvm use 24`.
-

@@ -5,15 +5,20 @@ import {
   StyleSheet,
   Text,
   View,
-} from "react-native";
-import { useProfile } from "../services/ProfileProvider";
-import { useTheme } from "../theme/ThemeProvider";
-import { fontSizes, radii, spacing } from "../theme/tokens";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+} from 'react-native';
+import { useProfile } from '../services/ProfileProvider';
+import { useTheme } from '../theme/ThemeProvider';
+import { fontSizes, radii, spacing } from '../theme/tokens';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import type { RootStackParamList } from '../types';
 
-const SKILLS = ["React Native", "Navigation", "AsyncStorage", "Accessibility"];
+const SKILLS = ['React Native', 'Navigation', 'AsyncStorage', 'Accessibility'];
 
-export default function ProfileScreen({ navigation }) {
+export default function ProfileScreen() {
+  const navigation =
+    useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { colors } = useTheme();
   const { profile, loading, error } = useProfile();
   const insets = useSafeAreaInsets();
@@ -43,23 +48,23 @@ export default function ProfileScreen({ navigation }) {
             </Text>
           ) : null}
           <Image
-            source={require("../../assets/icons/icon-prod.png")}
+            source={require('../../assets/icons/icon-prod.png')}
             style={styles.avatar}
             accessibilityLabel="Profile photo placeholder"
           />
           <Text style={[styles.name, { color: colors.text }]}>
-            {profile.name || "Your name"}
+            {profile.name || 'Your name'}
           </Text>
           <Text style={[styles.meta, { color: colors.textMuted }]}>
-            {profile.email || "Add your email"}
+            {profile.email || 'Add your email'}
           </Text>
           <Text style={[styles.meta, { color: colors.textMuted }]}>
-            {profile.phone || "Add your phone"}
+            {profile.phone || 'Add your phone'}
           </Text>
           <Pressable
             accessibilityRole="button"
             accessibilityLabel="Edit profile"
-            onPress={() => navigation.navigate("EditProfile")}
+            onPress={() => navigation.navigate('EditProfile')}
             style={({ pressed }) => [
               styles.primaryButton,
               { backgroundColor: colors.primary, opacity: pressed ? 0.8 : 1 },
@@ -86,27 +91,27 @@ export default function ProfileScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  centered: { flex: 1, alignItems: "center", justifyContent: "center" },
+  centered: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   content: { padding: spacing.md, gap: spacing.sm },
-  header: { gap: spacing.sm, alignItems: "center" },
+  header: { gap: spacing.sm, alignItems: 'center' },
   avatar: { width: 96, height: 96, borderRadius: 48, marginBottom: spacing.sm },
-  name: { fontSize: fontSizes.hero, fontWeight: "700" },
+  name: { fontSize: fontSizes.hero, fontWeight: '700' },
   meta: { fontSize: fontSizes.body },
-  error: { fontSize: fontSizes.caption, textAlign: "center" },
+  error: { fontSize: fontSizes.caption, textAlign: 'center' },
   primaryButton: {
-    alignSelf: "stretch",
+    alignSelf: 'stretch',
     borderRadius: radii.md,
     minHeight: 48,
-    justifyContent: "center",
+    justifyContent: 'center',
     paddingVertical: spacing.sm,
-    alignItems: "center",
+    alignItems: 'center',
     marginTop: spacing.sm,
   },
-  primaryButtonText: { fontSize: fontSizes.body, fontWeight: "700" },
+  primaryButtonText: { fontSize: fontSizes.body, fontWeight: '700' },
   sectionTitle: {
-    alignSelf: "flex-start",
+    alignSelf: 'flex-start',
     fontSize: fontSizes.title,
-    fontWeight: "700",
+    fontWeight: '700',
     marginTop: spacing.md,
   },
   row: {
